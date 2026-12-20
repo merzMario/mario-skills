@@ -91,6 +91,7 @@ Skills that read from or write to a local markdown vault.
 |-------|-------------|
 | [`book-enquire-reader`](./skills/book-enquire-reader) | Long-book reader. Imports PDF/EPUB/TXT/Markdown into the vault and drives [enquire-mcp](https://github.com/oomkapwn/enquire-mcp) hybrid retrieval to produce chapter digests with `[page: N]` citations, without loading whole chapters into context. |
 | [`diary-writer`](./skills/diary-writer) | Append-only journal writer. One call appends one timestamped block to today's entry. Handles config discovery, ISO week numbers, MD5 dedup, backups, and JSON receipts. |
+| [`luhmann-card-notes`](./skills/luhmann-card-notes) | Luhmann/Zettelkasten card notes. Turns each note into an atomically-titled `.md` card under `raw/notes/` (configurable) with a one-sentence gist filename and created timestamp, then uses enquire-mcp to find up to 5 similar notes in that folder and asks before writing bidirectional wikilinks. |
 
 ### Content Collection Skills
 

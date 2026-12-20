@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Personal Agent Skills for Obsidian vault workflows and local-first writing",
-    "version": "0.9.1"
+    "version": "0.10.0"
   },
   "plugins": [
     {
@@ -19,6 +19,7 @@
         "./skills/dankoe-letters-fetch",
         "./skills/dedao-course-sync",
         "./skills/diary-writer",
+        "./skills/luhmann-card-notes",
         "./skills/wechat-favorites-capture",
         "./skills/wewrite"
       ]

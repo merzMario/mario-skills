@@ -5,6 +5,15 @@ All notable changes to this marketplace. Format follows [Keep a Changelog](https
 The version here is the single source of truth — it lives in `metadata.version` in
 `.claude-plugin/marketplace.json` and is what users receive on marketplace update.
 
+## 0.10.0 - 2026-12-20
+
+### Features
+- `luhmann-card-notes`: **卢曼卡片学习法 / Zettelkasten skill.** Takes note content, writes one atomic `.md` card under the configured notes directory (default `<VAULT_DIR>/raw/notes/`) with a one-sentence gist as the filename, and adds a `created` timestamp tag in frontmatter. Triggered by "记录笔记 / 写笔记 / 笔记 / 记笔记 / 卡片笔记" and similar note-related phrases
+- `luhmann-card-notes`: `--init` / `--init --project` / `--init --dry-run` / `--detect` merge `VAULT_DIR`, `NOTES_DIR`, and `NOTES_STATE_DIR` into the shared `.mario-skills/.env`; `NOTES_DIR` accepts a vault-relative path, absolute path, or `~` path. `--config-info` (`--json`) reports each value's layer and the derived vault-relative search folder
+- `luhmann-card-notes`: `write` rejects filename collisions instead of overwriting, sanitizes filesystem/wikilink-illegal characters, and returns a JSON receipt with `path`, `abs_path`, `created`, and `search_folder`
+- `luhmann-card-notes`: after writing, the agent calls enquire-mcp `obsidian_search` scoped to the notes folder, excludes the new card, returns at most the top 5 genuinely related notes with their scores, and asks the user before linking; if nothing linkable exists it returns no candidates
+- `luhmann-card-notes`: `link` adds bidirectional wikilinks to both notes' `## 相关链接` section, is idempotent (`already_linked`), enforces that both notes live inside `NOTES_DIR`, and backs up to the state directory with rollback on failure
+
 ## 0.9.1 - 2026-11-09
 
 ### Fixes
